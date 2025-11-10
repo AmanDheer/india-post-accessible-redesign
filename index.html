@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>India Post – Accessible Prototype</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b132b;
+      --muted:#4a5568;
+      --brand:#c1121f;
+      --brand-dark:#8e0d17;
+      --surface:#f5f7fb;
+      --link:#004080;
+      --link-hover:#00315f;
+      --border:#e2e8f0;
+      --focus:#1a73e8;
+    }
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6;}
+    a{color:var(--link);text-decoration:none;}
+    a:hover{color:var(--link-hover);}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+    header{background:var(--surface);border-bottom:1px solid var(--border);padding:1rem;}
+    .container{max-width:1100px;margin:auto;padding:0 1rem;}
+    .brand{display:flex;align-items:center;gap:.75rem;}
+    nav ul{display:flex;gap:1rem;flex-wrap:wrap;list-style:none;padding:0;margin:0;}
+    nav a[aria-current="page"]{background:#eaf2ff;padding:.4rem .6rem;border-radius:.4rem;}
+    .menu-toggle{display:none;}
+    @media(max-width:700px){
+      nav{display:none;}
+      nav.open{display:block;margin-top:1rem;}
+      .menu-toggle{display:inline-block;padding:.6rem 1rem;background:var(--link);color:#fff;border:none;border-radius:.5rem;cursor:pointer;}
+    }
+    main{padding:2rem 0;}
+    .hero{border:1px solid var(--border);border-radius:1rem;padding:1.25rem;background:linear-gradient(180deg,#fff,#f8f9fd);}
+    .actions{display:grid;gap:1rem;margin-top:1rem;}
+    @media(min-width:640px){.actions{grid-template-columns:2fr 1fr;}}
+    .card{border:1px solid var(--border);border-radius:1rem;padding:1rem;background:var(--bg);}
+    button.btn{border:none;border-radius:.6rem;padding:.7rem 1rem;background:var(--brand);color:#fff;cursor:pointer;}
+    button.btn:hover{background:var(--brand-dark);}
+    footer{border-top:1px solid var(--border);padding:1rem;background:var(--surface);margin-top:2rem;}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" style="position:absolute;left:-9999px;">Skip to main</a>
+  <header>
+    <div class="container brand">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/India_Post_Logo.svg/120px-India_Post_Logo.svg.png" alt="India Post" width="44" height="44">
+      <strong>India Post – Accessible Prototype</strong>
+    </div>
+    <div class="container">
+      <button class="menu-toggle" aria-controls="primary-nav" aria-expanded="false">Menu</button>
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#" aria-current="page">Services</a></li>
+          <li><a href="#">Track</a></li>
+          <li><a href="#">Postage Calculator</a></li>
+          <li><a href="#">Locate Post Office</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1>Reliable postal services for everyone</h1>
+      <p>Redesigned using semantic HTML, keyboard navigation, ARIA labels, and WCAG AA contrast.</p>
+      <div class="actions">
+        <form class="card">
+          <h2>Track your mail</h2>
+          <label for="consignment">Consignment Number</label>
+          <input id="consignment" name="consignment" type="text">
+          <button class="btn" type="submit">Track Now</button>
+        </form>
+        <div class="card">
+          <h2>Popular Services</h2>
+          <ul>
+            <li><a href="#">Find Post Office</a></li>
+            <li><a href="#">Calculate Postage</a></li>
+            <li><a href="#">Open Savings Account</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Accessibility Prototype • WCAG AA • Keyboard Friendly • High Contrast</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('primary-nav');
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
